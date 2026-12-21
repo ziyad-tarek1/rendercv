@@ -250,6 +250,10 @@ class TestMarkdownToTypst:
         assert lines[1] == "#summary[Some text]"
         assert lines[2] == "#emph[italic]"
 
+    def test_nested_list_indentation_preserved(self):
+        result = markdown_to_typst("- **Main**\n  - Sub one\n  - Sub two")
+        assert result == "- #strong[Main]\n  - Sub one\n  - Sub two"
+
     def test_empty_lines_preserved(self):
         result = markdown_to_typst("**bold**\n\n*italic*")
         assert result == "#strong[bold]\n\n#emph[italic]"

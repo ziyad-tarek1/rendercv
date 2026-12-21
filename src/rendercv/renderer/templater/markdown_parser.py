@@ -192,7 +192,14 @@ def markdown_to_typst(markdown_string: str) -> str:
                 i += 1
             result_parts.append(md.convert("\n".join(block)))
         else:
-            result_parts.append(md.convert(lines[i]))
+            # Markdown strips leading spaces, but Typst needs them to nest list items
+            content = lines[i].lstrip(" ")
+            indentation = (
+                lines[i][: len(lines[i]) - len(content)]
+                if content.startswith("- ")
+                else ""
+            )
+            result_parts.append(indentation + md.convert(content))
             i += 1
     return "\n".join(result_parts)
 
